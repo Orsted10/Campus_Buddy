@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Buddy - Liquid Glass AI Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "midnight-cyan": "#00F2FE", 
+                        "electric-blue": "#4FACFE",
+                        "deep-orchid": "#8B5CF6",
+                        "background-navy": "#020617",
+                        "surface-glass": "rgba(255, 255, 255, 0.08)",},
+                    fontFamily: {
+                        "display": ["Inter Tight", "sans-serif"],
+                        "body": ["Inter Tight", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'liquid-gradient': 'linear-gradient(135deg, #00F2FE 0%, #4FACFE 50%, #8B5CF6 100%)',
+                    },
+                    animation: {
+                        'float': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 10s ease-in-out infinite 3s',
+                        'float-slow': 'float 14s ease-in-out infinite 1s',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'pulse-glow': 'pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'liquid-text': 'liquid-text 8s linear infinite',
+                        'wave': 'wave 15s ease-in-out infinite',
+                        'caustic': 'caustic 10s linear infinite',
+                        'ripple': 'ripple 1.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-30px) rotate(5deg)' },
+                        },
+                        'liquid-text': {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        wave: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+                        },
+                        caustic: {
+                            '0%': { transform: 'scale(1) rotate(0deg)', opacity: '0.3' },
+                            '50%': { transform: 'scale(1.2) rotate(180deg)', opacity: '0.5' },
+                            '100%': { transform: 'scale(1) rotate(360deg)', opacity: '0.3' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #020617;
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.08), transparent 25%), 
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+        }.caustic-layer {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+        }.blob-bg {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -2;
+            mix-blend-mode: screen;
+        }.glass-wet {
+            background: rgba(255, 255, 255, 0.08);backdrop-filter: blur(40px) saturate(150%);
+            -webkit-backdrop-filter: blur(40px) saturate(150%);
+            border-radius: 24px;border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.02),
+                0 0 15px rgba(79, 172, 254, 0.1); 
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glass-wet::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .glass-wet:hover::before {
+            opacity: 1;
+        }
+        .glass-wet:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 0 30px rgba(255, 255, 255, 0.05),
+                0 0 30px rgba(0, 242, 254, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+        }.text-liquid {
+            background: linear-gradient(
+                90deg, 
+                #00F2FE, #4FACFE, #8B5CF6, #00F2FE
+            );background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: liquid-text 6s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(79, 172, 254, 0.4));
+        }.btn-liquid-fill {
+            position: relative;
+            background: rgba(255,255,255,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(99,102,241,0.3);backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .btn-liquid-fill::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.2), rgba(255,255,255,0));transform: skewX(-25deg);
+            transition: left 0.7s; 
+            z-index: 1;
+        }
+        .btn-liquid-fill:hover::before {
+            left: 100%;
+            animation: shimmer 1s forwards;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .btn-liquid-fill:hover {
+            border-color: rgba(0, 242, 254, 0.8);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.4);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }.btn-primary-gradient {
+            background: linear-gradient(90deg, #00F2FE, #4FACFE, #8B5CF6);}
+        .ice-icon-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 
+                inset 0 0 20px rgba(255,255,255,0.1), 
+                0 15px 35px rgba(0,0,0,0.2),
+                0 0 15px rgba(0, 242, 254, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .ice-icon-box::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.5s ease;
+        }
+        .glass-wet:hover .ice-icon-box::after {
+            opacity: 1;
+            transform: scale(1);
+        }.scroll-progress {
+            background: linear-gradient(90deg, #00F2FE, #4FACFE, #8B5CF6);height: 2px;
+            width: 0%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transition: width 0.1s;
+            animation: growProgress 1s ease-out forwards;width: 35%;box-shadow: 0 0 10px #4FACFE;
+        }.text-refract {
+            color: rgba(255,255,255,0.9);
+            text-shadow: 
+                0 0 5px rgba(0,242,254,0.3),
+                1px 1px 0 rgba(0,0,0,0.5);
+        }.liquid-blob-shape {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            background: linear-gradient(180deg, rgba(0, 242, 254, 0.4), rgba(139, 92, 246, 0.4));
+            animation: wave 10s ease-in-out infinite alternate;
+            backdrop-filter: blur(60px);
+            box-shadow: inset 0 0 40px rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body class="font-display antialiased selection:bg-cyan-500 selection:text-white">
+<div class="caustic-layer"></div>
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-[-1]">
+<div class="blob-bg w-[800px] h-[800px] bg-[#00F2FE] top-[-20%] left-[-10%] rounded-full opacity-20 animate-wave"></div>
+<div class="blob-bg w-[600px] h-[600px] bg-[#8B5CF6] bottom-[10%] right-[-10%] rounded-full opacity-20 animate-wave" style="animation-delay: -5s;"></div>
+<div class="blob-bg w-[400px] h-[400px] bg-[#4FACFE] top-[40%] left-[40%] rounded-full opacity-20 animate-wave" style="animation-delay: -2s;"></div>
+</div>
+<div class="fixed top-8 left-0 right-0 z-50 flex justify-center px-4">
+<nav class="relative bg-black/20 backdrop-blur-[30px] border border-white/10 rounded-full px-2 py-2 flex items-center gap-1 sm:gap-2 max-w-4xl w-full justify-between shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden">
+<div class="scroll-progress"></div>
+<div class="flex items-center gap-3 pl-4 relative z-10">
+<div class="relative w-9 h-9 flex items-center justify-center group cursor-pointer">
+<div class="absolute inset-0 bg-gradient-to-tr from-cyan-400 to-purple-500 rounded-full blur opacity-60 group-hover:opacity-100 transition-opacity duration-500 animate-pulse-glow"></div>
+<div class="relative bg-white/5 rounded-full border border-white/30 w-full h-full flex items-center justify-center backdrop-blur-md shadow-inner">
+<span class="material-symbols-outlined text-white text-[20px] drop-shadow-[0_0_5px_rgba(255,255,255,0.8)]">water_drop</span>
+</div>
+</div>
+<span class="text-white font-bold tracking-tight text-lg hidden sm:block drop-shadow-md">Campus Buddy</span>
+</div>
+<div class="hidden md:flex items-center gap-1 bg-white/5 rounded-full p-1 border border-white/5 relative z-10">
+<a class="px-5 py-2 text-sm text-slate-300 font-medium hover:text-white hover:bg-white/10 rounded-full transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]" href="#">Features</a>
+<a class="px-5 py-2 text-sm text-slate-300 font-medium hover:text-white hover:bg-white/10 rounded-full transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]" href="#">Demo</a>
+<a class="px-5 py-2 text-sm text-slate-300 font-medium hover:text-white hover:bg-white/10 rounded-full transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-3 pr-2 relative z-10">
+<a class="text-sm text-slate-300 font-medium hover:text-white transition-colors hidden sm:block px-3" href="#">Log in</a>
+<button class="btn-liquid-fill text-white text-sm font-semibold h-10 px-6 rounded-full flex items-center justify-center gap-2 active:scale-95 shadow-lg group">
+<span class="relative z-10">Get Started</span>
+</button>
+</div>
+</nav>
+</div>
+<main class="relative z-10 flex flex-col w-full pt-32">
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-6 overflow-hidden perspective-1000">
+<div class="absolute top-[15%] left-[15%] w-32 h-32 liquid-blob-shape animate-float opacity-60 mix-blend-overlay"></div>
+<div class="absolute bottom-[20%] right-[10%] w-48 h-48 liquid-blob-shape animate-float-delayed opacity-50 mix-blend-overlay" style="border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%"></div>
+<div class="relative z-10 max-w-5xl mx-auto space-y-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/30 bg-cyan-900/10 backdrop-blur-xl shadow-[0_0_20px_rgba(0,242,254,0.15)] animate-fade-in-up hover:border-cyan-400/60 transition-colors cursor-default">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+</span>
+<span class="text-xs font-bold text-cyan-200 tracking-wider uppercase drop-shadow-sm">Liquid AI Core v2.0 Live</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-bold tracking-tight leading-[1.1] drop-shadow-2xl">
+<span class="block text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 drop-shadow-lg pb-2">Your Intelligent</span>
+<span class="text-liquid relative inline-block pb-4">
+                        Campus Flow
+<svg class="absolute w-full h-6 -bottom-2 left-0 text-cyan-400 opacity-60" fill="none" viewBox="0 0 200 9" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.00025 6.99997C25.7509 9.37494 82.4446 9.87494 117.952 7.41662C153.459 4.95831 169.459 3.49995 197.952 2.41662" stroke="url(#paint0_linear_liquid)" stroke-linecap="round" stroke-width="3">
+<animate attributeName="d" dur="4s" repeatCount="indefinite" values="M2 7 C25 9 82 9 118 7 C153 5 169 3 198 2; M2 5 C25 3 82 3 118 5 C153 7 169 9 198 8; M2 7 C25 9 82 9 118 7 C153 5 169 3 198 2"></animate>
+</path>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_liquid" x1="2" x2="200" y1="6.5" y2="6.5">
+<stop stop-color="#00F2FE"></stop>
+<stop offset="0.5" stop-color="#4FACFE"></stop>
+<stop offset="1" stop-color="#8B5CF6"></stop>
+</linearGradient>
+</defs>
+</svg>
+</span>
+</h1>
+<p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed tracking-wide text-refract">
+                    Experience the fluidity of university management. An AI-driven ecosystem that syncs your academic life with <span class="text-cyan-300 font-medium glow">liquid precision</span>.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center pt-8 items-center">
+<button class="relative overflow-hidden rounded-full p-[1px] group transition-transform hover:scale-105">
+<span class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-spin-slow"></span>
+<div class="relative bg-[#020617] h-14 px-10 rounded-full flex items-center justify-center gap-3 transition-colors group-hover:bg-opacity-80">
+<span class="text-white font-bold text-lg">Start Free Trial</span>
+<span class="material-symbols-outlined text-[20px] text-cyan-400 group-hover:translate-x-1 transition-transform">water</span>
+</div>
+</button>
+<button class="btn-liquid-fill h-14 px-10 rounded-full font-semibold text-lg flex items-center justify-center gap-3 text-white !border-white/20">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/20 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+<span class="material-symbols-outlined text-white text-[20px] fill-1">play_arrow</span>
+</div>
+                        See It Flow
+                    </button>
+</div>
+</div>
+<div class="w-full max-w-6xl mt-32 transform hover:scale-[1.01] transition-transform duration-700">
+<div class="glass-wet p-10 md:p-12 relative !rounded-[24px]">
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-70"></div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 divide-x-0 md:divide-x divide-white/10 relative z-10">
+<div class="text-center group">
+<div class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-cyan-200 tracking-tighter mb-2 drop-shadow-[0_0_10px_rgba(0,242,254,0.3)]">10k+</div>
+<div class="text-xs font-bold text-cyan-200/60 uppercase tracking-widest">Active Students</div>
+</div>
+<div class="text-center group">
+<div class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-purple-200 tracking-tighter mb-2 drop-shadow-[0_0_10px_rgba(139,92,246,0.3)]">50+</div>
+<div class="text-xs font-bold text-purple-200/60 uppercase tracking-widest">Partner Unis</div>
+</div>
+<div class="text-center group">
+<div class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-blue-200 tracking-tighter mb-2 drop-shadow-[0_0_10px_rgba(79,172,254,0.3)]">1M+</div>
+<div class="text-xs font-bold text-blue-200/60 uppercase tracking-widest">Queries Solved</div>
+</div>
+<div class="text-center group">
+<div class="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-emerald-200 tracking-tighter mb-2 drop-shadow-[0_0_10px_rgba(52,211,153,0.3)]">99.9%</div>
+<div class="text-xs font-bold text-emerald-200/60 uppercase tracking-widest">Fluid Uptime</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 px-6 relative">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-6">
+<div class="max-w-3xl relative">
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-cyan-500/20 rounded-full blur-[80px]"></div>
+<h2 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight relative z-10">
+                            Crystalline <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Features</span>
+</h2>
+<p class="text-slate-300 text-xl font-light leading-relaxed">Precision-engineered tools encased in a refractive interface.</p>
+</div>
+<a class="group text-cyan-300 border-b border-cyan-500/30 pb-1 hover:border-cyan-400 transition-colors font-medium flex items-center gap-2 hover:drop-shadow-[0_0_8px_rgba(0,242,254,0.5)]" href="#">
+                        Explore Capabilities 
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-cyan-400/10 blur-[40px] rounded-full group-hover:bg-cyan-400/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-cyan-200 drop-shadow-[0_0_10px_rgba(0,242,254,0.5)]">bubble_chart</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-300 transition-colors">Neural Fluid Chat</h3>
+<p class="text-slate-400 leading-relaxed font-light">Context-aware AI that flows with your curriculum. Ask about assignments, syllabus, or campus lore.</p>
+</div>
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-blue-500/10 blur-[40px] rounded-full group-hover:bg-blue-500/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-blue-200 drop-shadow-[0_0_10px_rgba(79,172,254,0.5)]">waves</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors">Live Portal Sync</h3>
+<p class="text-slate-400 leading-relaxed font-light">Real-time bi-directional synchronization. Grades and attendance ripple through your dashboard instantly.</p>
+</div>
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-emerald-400/10 blur-[40px] rounded-full group-hover:bg-emerald-400/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-emerald-200 drop-shadow-[0_0_10px_rgba(52,211,153,0.5)]">shield_moon</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-emerald-300 transition-colors">Attendance Guard</h3>
+<p class="text-slate-400 leading-relaxed font-light">Predictive analytics for your presence. Get smart alerts before your percentage dries up.</p>
+</div>
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-amber-400/10 blur-[40px] rounded-full group-hover:bg-amber-400/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-amber-200 drop-shadow-[0_0_10px_rgba(251,191,36,0.5)]">bed</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-amber-300 transition-colors">Hostel Hub</h3>
+<p class="text-slate-400 leading-relaxed font-light">Digital laundry queues and mess menu voting. Upgrade your living experience.</p>
+</div>
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-pink-400/10 blur-[40px] rounded-full group-hover:bg-pink-400/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-pink-200 drop-shadow-[0_0_10px_rgba(244,114,182,0.5)]">notifications_active</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-pink-300 transition-colors">Smart Ripples</h3>
+<p class="text-slate-400 leading-relaxed font-light">Intelligent push notifications that know when you're studying. Subtle, never invasive.</p>
+</div>
+<div class="glass-wet p-10 group cursor-pointer !rounded-[24px]">
+<div class="absolute right-0 top-0 w-32 h-32 bg-purple-400/10 blur-[40px] rounded-full group-hover:bg-purple-400/20 transition-colors"></div>
+<div class="ice-icon-box w-20 h-20 flex items-center justify-center mb-10 group-hover:translate-y-[-5px] transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl text-purple-200 drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">map</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4 group-hover:text-purple-300 transition-colors">AR Navigation</h3>
+<p class="text-slate-400 leading-relaxed font-light">Augmented reality pathfinding for campus blocks. Flow to your exam hall effortlessly.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 px-6 relative">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24 space-y-4">
+<h2 class="text-4xl md:text-5xl font-bold text-white">Seamless Integration</h2>
+<p class="text-slate-400 max-w-2xl mx-auto text-xl font-light">Three steps to a smarter campus life.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+<div class="hidden md:block absolute top-[80px] left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent z-0 opacity-40 blur-[1px]"></div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-40 h-40 rounded-full glass-wet flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500 relative !border-cyan-500/20">
+<div class="absolute inset-0 rounded-full bg-cyan-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-5xl text-cyan-200 z-10 drop-shadow-[0_0_10px_rgba(0,242,254,0.6)]">fingerprint</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3">1. Secure Flow</h3>
+<p class="text-slate-400 text-base leading-relaxed max-w-xs">Encrypted handshake with your university portal using institutional credentials.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-40 h-40 rounded-full glass-wet flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500 relative !border-purple-500/20">
+<div class="absolute inset-0 rounded-full bg-purple-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-5xl text-purple-200 z-10 drop-shadow-[0_0_10px_rgba(139,92,246,0.6)]">tune</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3">2. Personalize</h3>
+<p class="text-slate-400 text-base leading-relaxed max-w-xs">Configure your dashboard widgets, notification quiet hours, and interest groups.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-40 h-40 rounded-full glass-wet flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500 relative !border-blue-500/20">
+<div class="absolute inset-0 rounded-full bg-blue-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-5xl text-blue-200 z-10 drop-shadow-[0_0_10px_rgba(79,172,254,0.6)]">auto_awesome</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-3">3. Go Autopilot</h3>
+<p class="text-slate-400 text-base leading-relaxed max-w-xs">Let Campus Buddy handle the logistics while you focus on what actually matters.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 px-6 mb-20">
+<div class="max-w-5xl mx-auto">
+<div class="glass-wet !rounded-[24px] p-16 text-center relative overflow-hidden border border-cyan-500/30 shadow-[0_0_100px_rgba(0,242,254,0.1)]">
+<div class="absolute inset-0 bg-gradient-to-r from-cyan-600/10 via-transparent to-purple-600/10 mix-blend-screen"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-400/10 blur-[100px] rounded-full"></div>
+<div class="relative z-10 flex flex-col items-center gap-10">
+<h2 class="text-5xl md:text-7xl font-bold text-white tracking-tight drop-shadow-xl">Ready to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-white">Liquify</span>?</h2>
+<p class="text-cyan-100 text-xl font-light max-w-2xl leading-relaxed">Join the elite community of students leveraging liquid AI to dominate their university experience.</p>
+<div class="flex flex-col sm:flex-row gap-6 w-full justify-center mt-4">
+<button class="btn-liquid-fill h-16 px-12 rounded-full font-bold text-lg flex items-center justify-center gap-3 text-white">
+                                Get Started Now
+                                <span class="material-symbols-outlined text-white">arrow_forward</span>
+</button>
+</div>
+<p class="text-cyan-200/50 text-sm mt-4 tracking-wide font-medium">FREE FOR STUDENTS • NO CREDIT CARD REQUIRED</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="relative mt-20 border-t border-white/5 bg-[#01030d]/80 backdrop-blur-2xl">
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+<div class="max-w-7xl mx-auto px-6 py-16">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-500 flex items-center justify-center text-white shadow-[0_0_15px_rgba(0,242,254,0.4)]">
+<span class="material-symbols-outlined text-[24px]">water_drop</span>
+</div>
+<h3 class="text-white text-2xl font-bold tracking-tight">Campus Buddy</h3>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                        The definitive AI assistant for the modern scholar. Engineered for efficiency, designed for students.
+                    </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)] transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)] transition-all" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-cyan-300 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(0,242,254,0.2)] transition-all" href="#">
+<span class="material-symbols-outlined text-sm">rss_feed</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 tracking-wide border-b border-cyan-500/30 inline-block pb-2">Product</h4>
+<ul class="space-y-4 text-sm text-slate-400 font-light">
+<li><a class="hover:text-cyan-400 transition-colors flex items-center gap-2 hover:translate-x-1 duration-300" href="#">Features</a></li>
+<li><a class="hover:text-cyan-400 transition-colors flex items-center gap-2 hover:translate-x-1 duration-300" href="#">Integrations</a></li>
+<li><a class="hover:text-cyan-400 transition-colors flex items-center gap-2 hover:translate-x-1 duration-300" href="#">Pricing</a></li>
+<li><a class="hover:text-cyan-400 transition-colors flex items-center gap-2 hover:translate-x-1 duration-300" href="#">Changelog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 tracking-wide border-b border-cyan-500/30 inline-block pb-2">Resources</h4>
+<ul class="space-y-4 text-sm text-slate-400 font-light">
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Community</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Help Center</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">API Docs</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Status</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 tracking-wide border-b border-cyan-500/30 inline-block pb-2">Company</h4>
+<ul class="space-y-4 text-sm text-slate-400 font-light">
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">About Us</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Careers</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Legal</a></li>
+<li><a class="hover:text-cyan-400 transition-colors hover:translate-x-1 duration-300 block" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-500 text-sm font-light">© 2024 Campus Buddy Inc. All rights reserved.</p>
+<div class="flex gap-8 text-sm text-slate-500 font-medium">
+<a class="hover:text-cyan-300 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-cyan-300 transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

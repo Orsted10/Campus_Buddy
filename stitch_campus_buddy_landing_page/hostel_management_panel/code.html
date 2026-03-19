@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6764f2",
+                        "accent-purple": "#8B5CF6",
+                        "accent-pink": "#EC4899",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0A0F1E",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.5rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .liquid-glass-intense {
+            background: rgba(103, 100, 242, 0.05);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .iridescent-blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #EC4899 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<!-- Iridescent Background Blobs -->
+<div class="iridescent-blob bg-primary top-[-100px] left-[-100px]"></div>
+<div class="iridescent-blob bg-accent-pink bottom-[-100px] right-[-100px]"></div>
+<div class="iridescent-blob bg-accent-purple top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+<div class="flex h-screen overflow-hidden">
+<!-- SIDEBAR -->
+<aside class="w-72 liquid-glass m-4 mr-0 flex flex-col justify-between p-6 transition-all duration-300">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="size-10 rounded-full primary-gradient flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">fluid</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">Campus Buddy</h1>
+<p class="text-xs text-slate-400 font-medium">Elite Liquid System</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">forum</span>
+<span class="text-sm font-medium">AI Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">how_to_reg</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">grade</span>
+<span class="text-sm font-medium">Marks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl primary-gradient shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined text-white">apartment</span>
+<span class="text-sm font-bold text-white">Hostel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">notifications</span>
+<span class="text-sm font-medium">Reminders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">map</span>
+<span class="text-sm font-medium">Campus Map</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-4 liquid-glass-intense rounded-xl flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-white/10" data-alt="Student profile picture portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARm-trWVXrk-WWYf3ZfI_J_OkwxutQMQNx9DB2AK_dxUorVRgPC8Y4_puY53rHJgWUY0PBuI1ALtEOSEt5suGE3qy0AmpRhJyeaBlNhB2o8mW0G5z0a_3dEoI8o1wZ_V49nTSYbFs7EUH-JOXno_gPFUZWWEddBGjQfkbQMvlDssJkNaJr6q5Z4kAiOd07Umy4B6imNFWUEJe5h8wYqrY37RrolPV2PEhIpJU_te2tJ4BLBoGtEreMG8d2mt2Bxd0mrQyc-9kSltw')"></div>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Johnson</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Premium Student</p>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<!-- HEADER -->
+<header class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<h2 class="text-4xl font-black tracking-tighter">Hostel Management</h2>
+<span class="px-4 py-1 liquid-glass-intense text-xs font-bold rounded-full border border-primary/30 text-primary uppercase tracking-widest">
+                        Room 204 — Occupied
+                    </span>
+</div>
+<div class="flex gap-3">
+<button class="size-12 rounded-full liquid-glass flex items-center justify-center hover:bg-white/10 transition-all group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">search</span>
+</button>
+<button class="size-12 rounded-full liquid-glass flex items-center justify-center hover:bg-white/10 transition-all group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">help_outline</span>
+</button>
+</div>
+</header>
+<!-- HERO ROOM CARD -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<div class="lg:col-span-2 liquid-glass p-8 rounded-xl flex flex-col md:flex-row gap-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 primary-gradient opacity-10 blur-[80px] -mr-32 -mt-32"></div>
+<div class="flex-1 z-10">
+<span class="text-primary text-xs font-black uppercase tracking-[0.2em] mb-2 block">Current Residence</span>
+<h3 class="text-3xl font-bold mb-4">Room 204 - Nilgiri Building</h3>
+<div class="grid grid-cols-2 gap-y-6 gap-x-4 mt-8">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-black mb-1">Floor</p>
+<p class="text-sm font-bold">2nd Floor</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-black mb-1">Bed Type</p>
+<p class="text-sm font-bold">Single Bed (Premium)</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-black mb-1">Roommate</p>
+<p class="text-sm font-bold text-accent-purple">Rahul Sharma</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-black mb-1">Check-in Date</p>
+<p class="text-sm font-bold">Aug 15, 2025</p>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="px-6 py-3 primary-gradient rounded-full text-sm font-bold text-white shadow-xl shadow-primary/20">Request Maintenance</button>
+<button class="px-6 py-3 liquid-glass text-sm font-bold rounded-full hover:bg-white/5">Room Rules</button>
+</div>
+</div>
+<div class="w-full md:w-64 liquid-glass-intense rounded-xl p-4 border border-white/5 flex flex-col gap-4">
+<p class="text-[10px] text-center text-slate-400 uppercase font-black">Room Layout</p>
+<!-- 2D Layout Illustration -->
+<div class="flex-1 bg-background-dark/50 rounded-lg p-3 border border-white/10 relative min-h-[160px]">
+<div class="absolute inset-4 border-2 border-primary/20 rounded grid grid-cols-2 grid-rows-2 gap-2 p-2">
+<div class="bg-primary/20 border border-primary/40 rounded flex items-center justify-center">
+<span class="text-[8px] font-bold opacity-40">BED A</span>
+</div>
+<div class="bg-white/5 border border-white/10 rounded flex items-center justify-center">
+<span class="text-[8px] font-bold opacity-40">DESK</span>
+</div>
+<div class="bg-white/5 border border-white/10 rounded flex items-center justify-center">
+<span class="text-[8px] font-bold opacity-40">DESK</span>
+</div>
+<div class="bg-accent-purple/20 border border-accent-purple/40 rounded flex items-center justify-center">
+<span class="text-[8px] font-bold opacity-40">BED B</span>
+</div>
+</div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary/40 rounded-full"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-bold text-slate-500">
+<span>SQR: 240ft</span>
+<span>WINDOW: NORTH</span>
+</div>
+</div>
+</div>
+<!-- BOOKING CALENDAR -->
+<div class="liquid-glass p-6 rounded-xl flex flex-col gap-4">
+<div class="flex items-center justify-between mb-2">
+<button class="size-8 rounded-full hover:bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<h4 class="font-bold">August 2025</h4>
+<button class="size-8 rounded-full hover:bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 text-center text-[10px] font-black text-slate-500 uppercase mb-2">
+<span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Simplified Calendar Grid -->
+<div class="aspect-square flex items-center justify-center text-xs text-slate-600">28</div>
+<div class="aspect-square flex items-center justify-center text-xs text-slate-600">29</div>
+<div class="aspect-square flex items-center justify-center text-xs text-slate-600">30</div>
+<div class="aspect-square flex items-center justify-center text-xs text-slate-600">31</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">1</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">2</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">3</div>
+<!-- ... more days ... -->
+<div class="aspect-square flex flex-col items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer relative font-bold text-primary">
+                            15
+                            <div class="size-1 rounded-full primary-gradient absolute bottom-1"></div>
+</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">16</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">17</div>
+<div class="aspect-square flex flex-col items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer relative">
+                            18
+                            <div class="size-1 rounded-full bg-accent-pink absolute bottom-1"></div>
+</div>
+<!-- Highlighted day for event -->
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">19</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">20</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">21</div>
+<div class="aspect-square flex items-center justify-center text-xs hover:bg-white/5 rounded-lg cursor-pointer">22</div>
+<div class="aspect-square flex items-center justify-center text-xs bg-primary text-white rounded-lg cursor-pointer font-bold shadow-lg shadow-primary/20">23</div>
+</div>
+<div class="mt-4 flex flex-col gap-3">
+<p class="text-[10px] font-black uppercase text-slate-500 tracking-widest">Upcoming Events</p>
+<div class="flex items-center gap-3 liquid-glass-intense p-2 rounded-xl border border-white/5">
+<div class="size-8 rounded-lg primary-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">celebration</span>
+</div>
+<div>
+<p class="text-xs font-bold">Hostel Social Night</p>
+<p class="text-[10px] text-slate-400">Tonight, 8:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FILTER BAR -->
+<section class="liquid-glass p-4 rounded-xl mb-8 flex flex-wrap items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase">Building:</span>
+<div class="flex items-center gap-2 liquid-glass-intense px-4 py-2 rounded-full cursor-pointer hover:bg-white/10">
+<span class="text-xs font-bold">All Buildings</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase">Floor:</span>
+<div class="flex items-center gap-2 liquid-glass-intense px-4 py-2 rounded-full cursor-pointer hover:bg-white/10">
+<span class="text-xs font-bold">Any Floor</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-400 uppercase">Type:</span>
+<div class="flex items-center gap-2 liquid-glass-intense px-4 py-2 rounded-full cursor-pointer hover:bg-white/10">
+<span class="text-xs font-bold">Single Bed</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<span class="text-xs font-bold text-slate-400 uppercase">Availability</span>
+<div class="w-12 h-6 rounded-full bg-primary/20 relative p-1 cursor-pointer">
+<div class="size-4 rounded-full bg-primary absolute right-1"></div>
+</div>
+</div>
+</section>
+<!-- ROOM GRID -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-black uppercase rounded-full border border-emerald-500/20">Available</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 102</h5>
+<p class="text-sm text-slate-400 mb-6">1st Floor • Double Bed • Nilgiri</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+<!-- Card 2 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] font-black uppercase rounded-full border border-red-500/20">Occupied</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 205</h5>
+<p class="text-sm text-slate-400 mb-6">2nd Floor • Single Bed • Nilgiri</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+<!-- Card 3 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-amber-500/10 text-amber-500 text-[10px] font-black uppercase rounded-full border border-amber-500/20">Maintenance</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 301</h5>
+<p class="text-sm text-slate-400 mb-6">3rd Floor • Suite • Everest</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+<!-- Card 4 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-black uppercase rounded-full border border-emerald-500/20">Available</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 210</h5>
+<p class="text-sm text-slate-400 mb-6">2nd Floor • Double Bed • Nilgiri</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+<!-- Card 5 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-black uppercase rounded-full border border-emerald-500/20">Available</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 404</h5>
+<p class="text-sm text-slate-400 mb-6">4th Floor • Single Bed • Everest</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+<!-- Card 6 -->
+<div class="liquid-glass p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all hover:translate-y-[-4px] group">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-xl liquid-glass-intense flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] font-black uppercase rounded-full border border-red-500/20">Occupied</span>
+</div>
+<h5 class="text-xl font-bold mb-1">Room 203</h5>
+<p class="text-sm text-slate-400 mb-6">2nd Floor • Single Bed • Nilgiri</p>
+<button class="w-full py-3 liquid-glass-intense rounded-xl text-sm font-bold hover:bg-primary hover:text-white transition-all">View Details</button>
+</div>
+</section>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Buddy | AI Chat Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#0EA5E9",
+                    "orchid": "#A855F7",
+                    "midnight": "#020617",
+                    "cyan-glow": "#22D3EE",
+                    "glass-white": "rgba(255, 255, 255, 0.03)",
+                },
+                fontFamily: {
+                    "sans": ["Inter", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "1.25rem",
+                    "lg": "1.75rem",
+                    "xl": "2.5rem"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    body {
+        background-color: #020617;
+        background-image: 
+            radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+        overflow: hidden;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 
+            inset 0 1px 1px rgba(255,255,255,0.05), 
+            0 20px 50px rgba(0,0,0,0.3);
+    }
+    .glass-bubble-user {
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(14, 165, 233, 0.1));
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .glass-bubble-ai {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .liquid-pill {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 
+            0 8px 32px rgba(0, 0, 0, 0.2),
+            inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+    .shimmer-text {
+        background: linear-gradient(90deg, #0EA5E9, #A855F7, #0EA5E9);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 5s linear infinite;
+    }
+    @keyframes shimmer {
+        to { background-position: 200% center; }
+    }
+    .glass-sphere {
+        position: fixed;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 70%);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.15);
+        z-index: -1;
+    }
+    .light-ray {
+        position: fixed;
+        width: 1px;
+        height: 100vh;
+        background: linear-gradient(to bottom, transparent, rgba(14, 165, 233, 0.1), transparent);
+        transform: rotate(35deg);
+        z-index: -1;
+    }pre {
+        background: rgba(0, 0, 0, 0.3) !important;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+</style>
+</head>
+<body class="font-sans text-slate-200 min-h-screen selection:bg-primary/30">
+<div class="glass-sphere w-64 h-64 top-[10%] left-[5%] animate-pulse opacity-60"></div>
+<div class="glass-sphere w-96 h-96 bottom-[10%] right-[5%] opacity-40"></div>
+<div class="glass-sphere w-32 h-32 top-[40%] left-[60%] opacity-20"></div>
+<div class="light-ray left-[20%]"></div>
+<div class="light-ray left-[45%] opacity-30"></div>
+<div class="light-ray left-[70%]"></div>
+<div class="flex h-screen overflow-hidden p-4 gap-4">
+<aside class="w-[240px] glass-card flex flex-col h-full z-10 rounded-[24px] overflow-hidden">
+<div class="p-6 pb-2">
+<a class="flex items-center gap-3 mb-6 group cursor-pointer" href="#">
+<div class="w-8 h-8 bg-gradient-to-br from-primary to-orchid rounded-lg flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 group-hover:shadow-primary/40 transition-shadow duration-300">
+<span class="material-symbols-outlined text-white text-lg">smart_toy</span>
+</div>
+<span class="text-base font-bold tracking-tight text-white leading-tight group-hover:text-primary transition-colors">Campus<br/><span class="text-primary shimmer-text">Buddy AI</span></span>
+</a>
+<button class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary/80 to-orchid/80 hover:from-primary hover:to-orchid text-white py-3 rounded-xl transition-all shadow-lg shadow-primary/20 group border border-white/10">
+<span class="material-symbols-outlined text-xl group-hover:rotate-90 transition-transform">add</span>
+<span class="text-sm font-semibold">New Chat</span>
+</button>
+</div>
+<div class="flex-1 px-3 py-2 overflow-y-auto custom-scrollbar space-y-4">
+<div>
+<p class="px-3 text-[10px] uppercase font-bold text-slate-500 tracking-widest mb-2">Pinned</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 border border-white/5 cursor-pointer hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-orchid text-lg">push_pin</span>
+<span class="text-xs font-medium text-slate-200 truncate group-hover:text-white">Exam Schedule Gen</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 cursor-pointer transition-colors group border border-transparent hover:border-white/5">
+<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-primary transition-colors">description</span>
+<span class="text-xs font-medium text-slate-300 truncate group-hover:text-white">Research Paper Help</span>
+</div>
+</div>
+</div>
+<div>
+<p class="px-3 text-[10px] uppercase font-bold text-slate-500 tracking-widest mb-2">Recent</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.02] cursor-pointer hover:bg-white/5 border border-transparent hover:border-white/5 transition-all group">
+<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-primary transition-colors">chat_bubble_outline</span>
+<span class="text-xs font-medium text-slate-300 truncate group-hover:text-white">What's my attendance?</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 cursor-pointer border border-transparent hover:border-white/5 transition-all group">
+<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-primary transition-colors">chat_bubble_outline</span>
+<span class="text-xs font-medium text-slate-300 truncate group-hover:text-white">Hostel Menu Today</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 cursor-pointer border border-transparent hover:border-white/5 transition-all group">
+<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-primary transition-colors">chat_bubble_outline</span>
+<span class="text-xs font-medium text-slate-300 truncate group-hover:text-white">Python recursion logic</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 cursor-pointer border border-transparent hover:border-white/5 transition-all group">
+<span class="material-symbols-outlined text-slate-400 text-lg group-hover:text-primary transition-colors">chat_bubble_outline</span>
+<span class="text-xs font-medium text-slate-300 truncate group-hover:text-white">Library Due Dates</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-white/5">
+<div class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 cursor-pointer transition-colors group">
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-primary/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt6NSiQL-rnT1HQN0VIv1_GNC6YKygUF-gQpi93CdQ1w5F90yXhR0lJiwAByXgzUfcF1aTZyQWwinfk2uyz-Ta4wQUtas3mxVi9g3ZFRkpoN-KTS7DxTBTtrRCH82EucNhWaUzRZ4jMdBcW9DPZ-qdHjZeNv2rWejGGgAphsE8WpLFYP-loLc72jXqv4EdC43yBWpCt8WsJtZGY53aVSbEwfhcDvpvLgvzb5b_rIybfc5gP5AwUDOAmVhrNSjfH9RAh4kqxAYysoc"/>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-white truncate">Ankan Roy</p>
+<p class="text-[10px] text-slate-400 truncate">Pro Plan</p>
+</div>
+<span class="material-symbols-outlined text-slate-500 text-lg group-hover:text-white transition-colors">settings</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col glass-card rounded-[24px] relative overflow-hidden">
+<header class="h-16 flex items-center justify-between px-6 border-b border-white/5 z-20 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 hover:shadow-[0_0_15px_rgba(14,165,233,0.15)] transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-300 text-lg group-hover:text-white group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="text-xs font-semibold text-slate-300 group-hover:text-white">Dashboard</span>
+</a>
+<div class="w-px h-5 bg-white/10 mx-1"></div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-primary text-lg">colors_spark</span>
+<span class="text-xs font-bold text-white tracking-wide">Gemini 2.5 Pro</span>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1"></span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-white/5 text-slate-400 hover:text-white transition-colors" title="Clear Chat">
+<span class="material-symbols-outlined text-xl">delete_sweep</span>
+</button>
+<button class="p-2 rounded-full hover:bg-white/5 text-slate-400 hover:text-white transition-colors" title="Export">
+<span class="material-symbols-outlined text-xl">ios_share</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar pb-32">
+<div class="flex justify-center">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full backdrop-blur-sm border border-white/5">Today, 10:23 AM</span>
+</div>
+<div class="flex justify-end gap-4 group">
+<div class="flex flex-col items-end max-w-[70%]">
+<div class="glass-bubble-user p-4 rounded-2xl rounded-tr-sm text-sm text-slate-100 leading-relaxed shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+<p>Can you help me fix this Python function? I'm trying to calculate the factorial but getting a recursion error.</p>
+</div>
+<span class="text-[10px] text-slate-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">10:24 AM</span>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-orchid/30 self-start mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt6NSiQL-rnT1HQN0VIv1_GNC6YKygUF-gQpi93CdQ1w5F90yXhR0lJiwAByXgzUfcF1aTZyQWwinfk2uyz-Ta4wQUtas3mxVi9g3ZFRkpoN-KTS7DxTBTtrRCH82EucNhWaUzRZ4jMdBcW9DPZ-qdHjZeNv2rWejGGgAphsE8WpLFYP-loLc72jXqv4EdC43yBWpCt8WsJtZGY53aVSbEwfhcDvpvLgvzb5b_rIybfc5gP5AwUDOAmVhrNSjfH9RAh4kqxAYysoc"/>
+</div>
+<div class="flex justify-start gap-4 group w-full max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-cyan-glow flex items-center justify-center shadow-lg shadow-cyan-500/20 self-start mt-1 shrink-0">
+<span class="material-symbols-outlined text-white text-sm">smart_toy</span>
+</div>
+<div class="flex flex-col items-start w-full">
+<div class="glass-bubble-ai p-5 rounded-2xl rounded-tl-sm text-sm text-slate-200 leading-relaxed w-full border border-white/10">
+<p class="mb-3">The `RecursionError` usually happens because the base case is missing or incorrect. Here is the corrected recursive factorial function with a proper base case:</p>
+<div class="rounded-xl overflow-hidden border border-white/10 bg-[#0d1117] my-3">
+<div class="flex items-center justify-between px-4 py-2 bg-white/5 border-b border-white/5">
+<span class="text-[10px] font-mono text-slate-400">python</span>
+<button class="flex items-center gap-1.5 text-[10px] text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                                    Copy
+                                </button>
+</div>
+<pre class="p-4 overflow-x-auto text-xs font-mono text-blue-200"><code class="language-python"><span class="text-purple-400">def</span> <span class="text-blue-400">factorial</span>(n):
+    <span class="text-slate-500"># Base case: factorial of 0 or 1 is 1</span>
+    <span class="text-purple-400">if</span> n == <span class="text-orange-400">0</span> <span class="text-purple-400">or</span> n == <span class="text-orange-400">1</span>:
+        <span class="text-purple-400">return</span> <span class="text-orange-400">1</span>
+    <span class="text-purple-400">else</span>:
+        <span class="text-purple-400">return</span> n * factorial(n-<span class="text-orange-400">1</span>)
+<span class="text-slate-500"># Example usage</span>
+print(factorial(<span class="text-orange-400">5</span>)) <span class="text-slate-500"># Output: 120</span></code></pre>
+</div>
+<p>Let me know if you need help optimizing this for larger numbers!</p>
+</div>
+<div class="flex items-center gap-3 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded-md hover:bg-white/10 text-slate-500 hover:text-white"><span class="material-symbols-outlined text-base">thumb_up</span></button>
+<button class="p-1 rounded-md hover:bg-white/10 text-slate-500 hover:text-white"><span class="material-symbols-outlined text-base">thumb_down</span></button>
+<button class="p-1 rounded-md hover:bg-white/10 text-slate-500 hover:text-white"><span class="material-symbols-outlined text-base">refresh</span></button>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-4 group">
+<div class="flex flex-col items-end max-w-[70%]">
+<div class="glass-bubble-user p-4 rounded-2xl rounded-tr-sm text-sm text-slate-100 leading-relaxed shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+<p>Thanks! Also, do I have any assignments due for the Data Structures course this week?</p>
+</div>
+<span class="text-[10px] text-slate-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">10:28 AM</span>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-orchid/30 self-start mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt6NSiQL-rnT1HQN0VIv1_GNC6YKygUF-gQpi93CdQ1w5F90yXhR0lJiwAByXgzUfcF1aTZyQWwinfk2uyz-Ta4wQUtas3mxVi9g3ZFRkpoN-KTS7DxTBTtrRCH82EucNhWaUzRZ4jMdBcW9DPZ-qdHjZeNv2rWejGGgAphsE8WpLFYP-loLc72jXqv4EdC43yBWpCt8WsJtZGY53aVSbEwfhcDvpvLgvzb5b_rIybfc5gP5AwUDOAmVhrNSjfH9RAh4kqxAYysoc"/>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#020617] via-[#020617]/90 to-transparent z-30">
+<div class="max-w-3xl mx-auto space-y-4">
+<div class="flex flex-wrap gap-2 justify-center mb-2">
+<button class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/30 transition-all text-xs text-slate-300 hover:text-white backdrop-blur-sm">
+                        Show my attendance chart
+                    </button>
+<button class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-orchid/30 transition-all text-xs text-slate-300 hover:text-white backdrop-blur-sm">
+                        Summarize last lecture
+                    </button>
+<button class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-cyan-glow/30 transition-all text-xs text-slate-300 hover:text-white backdrop-blur-sm">
+                        Find quiet study spots
+                    </button>
+</div>
+<div class="liquid-pill rounded-[2rem] p-2 flex items-end gap-2 relative group focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<button class="p-3 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-white placeholder:text-slate-500 text-sm py-3 resize-none max-h-32 custom-scrollbar" placeholder="Ask Campus Buddy anything..." rows="1"></textarea>
+<button class="p-3 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-xl">mic</span>
+</button>
+<button class="p-3 rounded-full bg-gradient-to-r from-primary to-orchid text-white shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:scale-105 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">arrow_upward</span>
+</button>
+</div>
+<p class="text-center text-[10px] text-slate-500 font-medium">Campus Buddy can make mistakes. Verify critical academic info.</p>
+</div>
+</div>
+</main>
+</div>
+</body></html>

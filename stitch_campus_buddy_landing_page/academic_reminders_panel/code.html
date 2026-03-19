@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6764f2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0A0F1E",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .liquid-blob {
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+        .wet-finish {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-hidden">
+<!-- Iridescent Background Blobs -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="liquid-blob absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary rounded-full"></div>
+<div class="liquid-blob absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-indigo-500 rounded-full"></div>
+<div class="liquid-blob absolute top-[20%] right-[20%] w-[400px] h-[400px] bg-purple-600 rounded-full"></div>
+</div>
+<div class="flex h-screen relative z-10">
+<!-- Sidebar -->
+<aside class="w-72 flex flex-col liquid-glass border-r border-white/5 p-6 gap-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-indigo-400 flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white">school</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">Campus Buddy</h1>
+<p class="text-xs text-slate-400 uppercase tracking-widest">Student Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">smart_toy</span>
+<span class="text-sm font-medium">AI Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">event_available</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+<span class="text-sm font-bold">Academics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">apartment</span>
+<span class="text-sm font-medium">Hostel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400 hover:text-white mt-auto" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 rounded-2xl liquid-glass border-white/10 bg-white/5">
+<div class="flex items-center gap-3">
+<img alt="Student Profile" class="w-10 h-10 rounded-full border border-white/20" data-alt="Profile picture of a young student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlIGwRMvdW-YGl9o0HjXo5RGzHa67vvoBRIS9tE6UXsLlNXKxRa2smi2-LfMRi2a8d4-zAGEU5fvNSjCiWM4vwGJ1KB6XBaSfu2OtD3zsJomLeUNNNUCAhTScdz40oxvaWRL5xbRGft0UBpkCrP5D692y2O2XiOigoQU0T6BHvZXHZQzfd6D0XOiUkQjK6WBrZGUq1eHKZ9DFuew_Iwv0sKl_qfFuz6BJg6hE7hVt91rf_ci1RPWwwlHDt02egYikpM2gB_QZGzY0"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Rivera</p>
+<p class="text-xs text-slate-400 truncate">ID: 2024-AC-092</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Header -->
+<header class="flex items-center justify-between px-10 py-8">
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-bold tracking-tight text-white">Academics</h2>
+<p class="text-slate-400 text-sm">Track your progress and upcoming deadlines</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<button class="flex items-center gap-3 px-5 py-2.5 liquid-glass rounded-xl text-sm font-medium hover:bg-white/10 transition-all border border-white/10">
+<span>Semester 5</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/80 text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export Report
+                    </button>
+</div>
+</header>
+<!-- Summary Cards -->
+<section class="grid grid-cols-3 gap-6 px-10 pb-8">
+<div class="liquid-glass p-6 rounded-2xl border border-white/10 flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">trending_up</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Overall CGPA</p>
+<p class="text-4xl font-bold text-white tracking-tighter">9.2 <span class="text-sm text-green-400 font-normal ml-2">↑ 0.3</span></p>
+</div>
+<div class="liquid-glass p-6 rounded-2xl border border-white/10 flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">auto_stories</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Active Subjects</p>
+<p class="text-4xl font-bold text-white tracking-tighter">6</p>
+</div>
+<div class="liquid-glass p-6 rounded-2xl border border-white/10 flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-5xl">assignment_late</span>
+</div>
+<p class="text-slate-400 text-sm font-medium">Pending Assignments</p>
+<p class="text-4xl font-bold text-red-400 tracking-tighter">4</p>
+</div>
+</section>
+<!-- Tab Switcher -->
+<section class="px-10 pb-6">
+<div class="flex items-center gap-2 p-1 liquid-glass rounded-2xl border border-white/5 w-fit">
+<button class="px-8 py-2.5 bg-white/10 text-white rounded-xl text-sm font-bold shadow-inner">Assignments</button>
+<button class="px-8 py-2.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-sm font-medium transition-all">Exams</button>
+<button class="px-8 py-2.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-sm font-medium transition-all">Timetable</button>
+<button class="px-8 py-2.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl text-sm font-medium transition-all">Marks</button>
+</div>
+</section>
+<!-- Assignments Content -->
+<section class="flex-1 px-10 pb-10 flex flex-col gap-6">
+<!-- Filters -->
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 liquid-glass rounded-xl text-sm text-slate-300 border border-white/10">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Subject: All
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 liquid-glass rounded-xl text-sm text-slate-300 border border-white/10">
+<span class="material-symbols-outlined text-lg">priority_high</span>
+                        Priority: High
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Assignment List -->
+<div class="flex flex-col gap-4 overflow-y-visible">
+<!-- Assignment Card 1 -->
+<div class="liquid-glass rounded-2xl border-l-4 border-l-red-500 border-y border-r border-white/10 flex items-center justify-between p-6 hover:translate-x-1 transition-all wet-finish group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400">
+<span class="material-symbols-outlined">database</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">DBMS Lab Report</h4>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-sm text-slate-400">Database Management Systems</span>
+<span class="w-1 h-1 rounded-full bg-slate-600"></span>
+<span class="text-sm text-red-400 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                        Due in 2 days
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] font-bold uppercase tracking-widest rounded-full border border-red-500/20">High Priority</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all border border-white/10">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-primary/20 hover:bg-primary/40 flex items-center justify-center transition-all border border-primary/20">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Assignment Card 2 -->
+<div class="liquid-glass rounded-2xl border-l-4 border-l-blue-500 border-y border-r border-white/10 flex items-center justify-between p-6 hover:translate-x-1 transition-all wet-finish group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">React Hook Analysis</h4>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-sm text-slate-400">Web Technologies</span>
+<span class="w-1 h-1 rounded-full bg-slate-600"></span>
+<span class="text-sm text-slate-300 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                        Oct 24, 2024
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 bg-blue-500/10 text-blue-500 text-[10px] font-bold uppercase tracking-widest rounded-full border border-blue-500/20">Medium Priority</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all border border-white/10">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-primary/20 hover:bg-primary/40 flex items-center justify-center transition-all border border-primary/20">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Assignment Card 3 -->
+<div class="liquid-glass rounded-2xl border-l-4 border-l-emerald-500 border-y border-r border-white/10 flex items-center justify-between p-6 hover:translate-x-1 transition-all wet-finish group">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Shell Scripting Basics</h4>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-sm text-slate-400">Operating Systems</span>
+<span class="w-1 h-1 rounded-full bg-slate-600"></span>
+<span class="text-sm text-slate-300 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                        Oct 28, 2024
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-widest rounded-full border border-emerald-500/20">Low Priority</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all border border-white/10">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-white">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-primary/20 hover:bg-primary/40 flex items-center justify-center transition-all border border-primary/20">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-8 right-8 z-50 animate-bounce">
+<div class="liquid-glass p-4 rounded-2xl border border-white/20 shadow-2xl flex items-center gap-4 max-w-sm">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Upcoming Deadline</p>
+<p class="text-xs text-slate-400">DBMS Lab Report due in 2 days.</p>
+</div>
+<button class="ml-auto text-slate-500 hover:text-white">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+</body></html>

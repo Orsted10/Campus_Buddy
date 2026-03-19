@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Buddy - Hostel Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4542f0",
+                        "primary-dark": "#322ecf",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111022",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-surface": "rgba(30, 30, 40, 0.6)",
+                    },
+                    fontFamily: {
+                        display: ["Manrope", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'liquid-gradient': 'linear-gradient(135deg, #111022 0%, #0a0a16 100%)',
+                        'glass-gradient': 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)',
+                        'accent-gradient': 'linear-gradient(135deg, #4542f0 0%, #6366f1 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 30, 40, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .glass-card:hover {
+            background: rgba(40, 40, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .liquid-blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-slate-100 overflow-hidden relative">
+<!-- Decorative Background Blobs -->
+<div class="liquid-blob top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary rounded-full mix-blend-screen animate-pulse"></div>
+<div class="liquid-blob bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-900 rounded-full mix-blend-screen opacity-30"></div>
+<div class="liquid-blob top-[20%] right-[20%] w-[300px] h-[300px] bg-blue-900 rounded-full mix-blend-screen opacity-20"></div>
+<div class="relative z-10 flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[280px] h-full flex flex-col glass-card border-r border-glass-border">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-6">
+<div class="w-8 h-8 rounded-full bg-accent-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]">school</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight tracking-tight">Campus Buddy</h1>
+<p class="text-slate-400 text-xs font-medium">Student Portal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-slate-300 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-slate-300 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform">chat_bubble</span>
+<span class="text-sm font-semibold">AI Chat</span>
+<span class="ml-auto bg-primary/20 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full border border-primary/20">NEW</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-accent-gradient shadow-lg shadow-primary/20 text-white relative overflow-hidden group" href="#">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-[24px] fill-current">apartment</span>
+<span class="text-sm font-semibold">Hostel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-slate-300 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="text-sm font-semibold">Events</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors text-slate-300 hover:text-white group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform">person</span>
+<span class="text-sm font-semibold">Profile</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6">
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-3 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/20 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-primary/30"></div>
+<div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center border border-slate-600">
+<span class="material-symbols-outlined text-white">support_agent</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Need Help?</p>
+<p class="text-xs text-slate-400 mt-1">Contact hostel warden directly.</p>
+</div>
+<button class="w-full py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 text-xs font-semibold text-white transition-all">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- Header -->
+<header class="h-20 px-8 flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-bold text-white tracking-tight">Hostel Management</h2>
+<p class="text-slate-400 text-sm">Find your perfect room and manage bookings</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-full text-sm text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 w-64 transition-all" placeholder="Search rooms..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors relative">
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-background-dark"></span>
+<span class="material-symbols-outlined text-slate-300 text-[20px]">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-purple-500 p-[2px]">
+<img alt="User Profile" class="rounded-full w-full h-full object-cover" data-alt="Student profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl24v8BjF6ybDTPki7ZzZn2WhpcEKxiIXeBE7QrAzXg83wkPXDdSYx0dgyhB5CFnbmeIo6dkxs4pMMzorTUrbXdjtMQJjEDHZqeAl2nGvLKYH72bjwnj2UkLEfTTpFMtsgp-asnHE9tijKHzOGMelGM-8-Ad6bm5dzhxrcK2Rb08di_ikAgtKv7CpkHTY0MoIzXOuBrPbx3hiKVeWEhUDiQk6Dk3xi5JUAqrzSVcU_002c6bYCBeaU04QVidZAxtUFODBlafMLzIU"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto scrollbar-hide p-8 pb-20">
+<!-- Filters & Controls -->
+<div class="flex flex-wrap items-end gap-6 mb-8">
+<div class="flex-1 min-w-[200px]">
+<label class="block text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Select Block</label>
+<div class="relative group">
+<select class="w-full appearance-none bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 pr-10 text-white focus:outline-none focus:border-primary/50 transition-colors cursor-pointer font-medium hover:bg-white/10">
+<option class="bg-slate-900">Block A - Boys Hostel</option>
+<option class="bg-slate-900">Block B - Boys Hostel</option>
+<option class="bg-slate-900">Block C - Girls Hostel</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none group-hover:text-white transition-colors">expand_more</span>
+</div>
+</div>
+<div class="flex-[2] min-w-[300px]">
+<label class="block text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Floor Preference</label>
+<div class="glass-card p-1 rounded-xl flex gap-1">
+<button class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-white/5">G</button>
+<button class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all bg-primary text-white shadow-lg shadow-primary/25">1st</button>
+<button class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-white/5">2nd</button>
+<button class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-white/5">3rd</button>
+<button class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-white/5">4th</button>
+</div>
+</div>
+<button class="h-[52px] px-8 bg-accent-gradient rounded-xl text-white font-bold text-sm shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+<span>Book Room</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Featured Room (Large Card) -->
+<div class="glass-card rounded-3xl p-6 mb-8 relative overflow-hidden group">
+<!-- Background Blur Accent -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-700"></div>
+<div class="flex flex-col lg:flex-row gap-6 relative z-10">
+<div class="lg:w-1/3 h-64 lg:h-auto rounded-2xl overflow-hidden relative shadow-2xl">
+<img alt="Modern hostel room interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern double sharing hostel room interior with study desks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Dn9mxlp2jRA1Kf-Qsm7jUXFDAAhfizKEfPeVbXdFXtZwfgR8GQkFYFBY8iF8pRmbdmWUBNJ_UBBjVYsxISw4XusSx_fkTxzA290T7s6LzsEa70nwSL0lXkrtLHbk05Kq8oIbi4kFEZGdzk9MYhAAQUvoCqLN1aL4aOhjKlJW10zexpGIyWf5Ly8R0BqHm4cH85iYNyXTKl5CjmHkB6msU7vZHV_Kn_jnhZku2D-sDV-xJEOJZndCXSewp6mOkceeuosKxXjqpKg"/>
+<div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10">
+<span class="text-xs font-bold text-white flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                     Available Now
+                                 </span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="text-2xl font-bold text-white mb-1">Room 204 - Premium Suite</h3>
+<p class="text-primary text-sm font-semibold tracking-wide uppercase">Double Sharing • River View</p>
+</div>
+<div class="text-right">
+<p class="text-3xl font-bold text-white">₹45k</p>
+<p class="text-slate-400 text-xs">/ semester</p>
+</div>
+</div>
+<p class="text-slate-300 text-sm leading-relaxed mb-6 max-w-2xl">
+                                Spacious double occupancy room with attached bathroom, ergonomic study furniture, and high-speed LAN ports. Located near the common room and elevator.
+                            </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary">ac_unit</span>
+<span class="text-sm text-slate-200">AC</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary">wifi</span>
+<span class="text-sm text-slate-200">WiFi 6</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary">shelves</span>
+<span class="text-sm text-slate-200">Storage</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+<span class="material-symbols-outlined text-primary">balcony</span>
+<span class="text-sm text-slate-200">Balcony</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 rounded-full bg-white text-background-dark font-bold text-sm hover:bg-slate-200 transition-colors">
+                                    View 360° Tour
+                                </button>
+<button class="px-6 py-2.5 rounded-full border border-white/20 text-white font-bold text-sm hover:bg-white/10 transition-colors">
+                                    Check Floor Plan
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Grid of Other Rooms -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 group hover:border-primary/30 transition-all">
+<div class="relative h-48 rounded-xl overflow-hidden">
+<img alt="Standard room" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Standard student bedroom setup with bed and window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeQi-cpSHBvMdbWU5cvhTTwPLfuFxP3IPpmXvzXddZZRE1FkuafhbgGyb0q-DGvuuY6kkmYyJqv2k03QcFcX7usAKssO-zwIDEhIwx8gdfkBUseCRdjwrQ2EUYG-Qhmm7ty7ORhyUYBLylEjFvZ2V_ms10dL-XgS5f5B7ZautcJhNp4WF9B1YPrcImyu-qBU8Ey-pe0Qf2aOJpiP2NoAD53FQnqj1Ahu2ZZDcQe0jvI5yxLvmZiE-ln_2YVGfIhQzK8uZyvFTJ7C8"/>
+<div class="absolute top-3 right-3 bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/10 cursor-pointer hover:bg-primary/80 transition-colors">
+<span class="material-symbols-outlined text-white text-[18px]">bookmark_border</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-lg font-bold text-white">Room 205</h4>
+<span class="text-primary font-bold">₹38k</span>
+</div>
+<p class="text-slate-400 text-xs mb-3">Single Occupancy • Garden Facing</p>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Student" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Student profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMXx-5Ouq7GJkb3YG62Sypulh9XDFuToruc6pDUfvPkepDPfFsHLiXns2t1R5sdXcw1SO5FAImO_Iympnjy30rDYOygqgKrD7pOBfoNyN9pl9520CIHEJ8auwuTMLcTQzVqrZDuyiHgEnFaecTL-f2tgN7QCPKzWGbRFL1oib-yThSNwuSne4wUz8gzn0T3tQm1jL3tbGOZfYZEANt8x4WB8VimVYGVgte0i3RwkZPd4ySs-GluaRc23m2KOJVeJJLhZq9_eJYtmk"/>
+</div>
+<span class="text-xs text-slate-500">+0 roommates (Private)</span>
+</div>
+<button class="w-full py-2.5 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-white hover:bg-primary hover:border-primary transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 group hover:border-primary/30 transition-all">
+<div class="relative h-48 rounded-xl overflow-hidden">
+<img alt="Shared room" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Cozy shared hostel room with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6f9kOEF3qy7c-Koel6E7bA4Z1h-cX-oQY9ETnNdNpLuCzC6cuiMCXDVb_SY7m5l-I7wO4YttXzeQhdxA_IIPbc__mJDTCitf8Zqau6Oo3BsoBKot5dFUP3BzAFuFf2XuqTtL9Gg7tQfbHtiO560I6-fBCy1sv_hZGbAKHtr6vhjY0Lek8NT48B0NQsqm2P0etxA8bVdqUWFeko6nPOdfPqdbwmcPMOSuid5CKr1jQusc-FEGThXbNipgdc0PwPXql7s-G5T1tyVk"/>
+<div class="absolute top-3 left-3 bg-red-500/80 backdrop-blur-md px-2 py-1 rounded border border-white/10">
+<span class="text-[10px] font-bold text-white uppercase tracking-wider">Last Room</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-lg font-bold text-white">Room 206</h4>
+<span class="text-primary font-bold">₹32k</span>
+</div>
+<p class="text-slate-400 text-xs mb-3">Triple Sharing • Standard</p>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Student 1" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Student profile 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXTM96bE4thBWfUlPwqrvAD1J1adMryFxeZCP-0Q0pt82Bp7CB7AEoVQG8kSP9qKJayzyH6ZpJoa4vNvY8-3xUpZreVUrT0kKUpn_m7TKq0XN4DU_1GG86tGJyq3Tte7-fasoD5t2vc3DADUnkLeJXUKgC7N1jmhGTT5xjnaoBJ9Gj5zWmd-Z7RmyYdLrUuJL0ON5QJGDc8Z4xwTn3MsR-AT9kKDd8IjNOFBr6GoXrrxfj0_E9JTnAKpDSLQjsIIA383xVg0cSekI"/>
+<img alt="Student 2" class="inline-block h-6 w-6 rounded-full ring-2 ring-background-dark object-cover" data-alt="Student profile 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPaSIHj5hXwkbM85za28S4R7uYMv3KuU-C_Ary34ZdMCt2MPPlALwQJw0aFcFJ4UmHu-mb6WHKQiK-XIEXxzYSNS1kVgMmwvXtMtDRAFGScmzINz4qXKkmmdEBZPkIiR4keRWCwqNXDEWp6JLuQkWC8ZbKjr-6YYgCkOA24fSAL0hZn51ZMp2kjcllcGi7Dgkzncd34_BKBQ41aYlEK21hCnGWq7thrJG7hGoQw0T63hZlJbe1GIsoSNOWpMBXThgDlK8UqCxulYI"/>
+</div>
+<span class="text-xs text-slate-500">+1 spot left</span>
+</div>
+<button class="w-full py-2.5 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-white hover:bg-primary hover:border-primary transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-2xl p-4 flex flex-col gap-4 group hover:border-primary/30 transition-all opacity-70">
+<div class="relative h-48 rounded-xl overflow-hidden grayscale">
+<img alt="Occupied room" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist student room interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0UmSnApo7l4hiqcoiKRvBlgkHLN4_-xW5ycJLEEliQ8nj7BHM_MiJipoXbQUXfhzuzb0Td1wPzbeVZ9UTgF81WDzmMDtRshvRxqDlArovTi6L2yEYh5MeiGqDuFZyvt4wGWW6eure5mzVqnxNkKkc4-JwnEkD3uKiLAW2XabaPJl3Bw_jJM_cisgCA1whxk74iDhZUpj7bK7sc237RGiXSol_E4i4ClgC07Q_R4U2kv-UqEPzrBr4ljawP8-MB3RIKTPBdymgeiU"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="px-3 py-1 bg-black/60 backdrop-blur rounded-lg text-white font-bold text-xs uppercase border border-white/20">Occupied</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-lg font-bold text-slate-400">Room 207</h4>
+<span class="text-slate-500 font-bold">₹40k</span>
+</div>
+<p class="text-slate-500 text-xs mb-3">Double Sharing • Corner Room</p>
+<div class="flex items-center gap-2 mb-4 opacity-50">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="h-6 w-6 rounded-full bg-slate-700 ring-2 ring-background-dark"></div>
+<div class="h-6 w-6 rounded-full bg-slate-700 ring-2 ring-background-dark"></div>
+</div>
+<span class="text-xs text-slate-600">Full</span>
+</div>
+<button class="w-full py-2.5 rounded-xl border border-white/5 bg-white/5 text-sm font-semibold text-slate-500 cursor-not-allowed" disabled="">
+                                Unavailable
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
